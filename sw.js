@@ -1,6 +1,6 @@
 /* Build replaces the shell list and content version. Auth/API data is never cached. */
-const CACHE = 'seyit-shell-db53db68b210485fbac82915ef936cd8f339194a558036d5e941309e46e95988';
-const SHELL = ["index.html","mobile.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/Adhan-C9iP0Iqw.js","assets/ayetler-DGIdVbxE.js","assets/hadisler-DmC2pLtx.js","assets/mobile-D4WT5DGC.css","assets/mobile-DmieK-2L.js","assets/preload-helper-DUTjbZNf.js","assets/web-CGEgeMA0.js"];
+const CACHE = 'seyit-shell-a5559900c9062e97b32137a6c3d7299a2a58efc7fed209b01316c19ac7d82148';
+const SHELL = ["index.html","mobile.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/Adhan-C9iP0Iqw.js","assets/ayetler-DGIdVbxE.js","assets/hadisler-DmC2pLtx.js","assets/mobile-Cfo3I4Lw.css","assets/mobile-DLIDWfHf.js","assets/preload-helper-DUTjbZNf.js","assets/web-CGEgeMA0.js"];
 const base = new URL('./', self.location.href);
 const urls = new Set(SHELL.map(path => new URL(path, base).href));
 self.addEventListener('install', event => {
