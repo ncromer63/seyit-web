@@ -1,6 +1,6 @@
 /* Build replaces the shell list and content version. Auth/API data is never cached. */
-const CACHE = 'seyit-shell-260f5c46d713aa99bf3879e2ea78ccea7921c11da174d23539d34493b901394c';
-const SHELL = ["index.html","mobile.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/Adhan-C9iP0Iqw.js","assets/ayetler-DGIdVbxE.js","assets/hadisler-DmC2pLtx.js","assets/mobile-BLdWsjXk.css","assets/mobile-DUUYxNjH.js","assets/preload-helper-DUTjbZNf.js","assets/web-CGEgeMA0.js"];
+const CACHE = 'seyit-shell-4ded5525d8bece9a8fbb4ee739cc36a75ef26e80b61d0c8aeb682b0098aada2f';
+const SHELL = ["index.html","mobile.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/Adhan-C9iP0Iqw.js","assets/ayetler-DGIdVbxE.js","assets/hadisler-DmC2pLtx.js","assets/mobile-BLdWsjXk.css","assets/mobile-CmdsL8Zm.js","assets/preload-helper-DUTjbZNf.js","assets/web-CGEgeMA0.js"];
 const base = new URL('./', self.location.href);
 const urls = new Set(SHELL.map(path => new URL(path, base).href));
 self.addEventListener('install', event => {
@@ -33,5 +33,23 @@ self.addEventListener('fetch', event => {
       }
     }
     return (await cache.match(key)) ?? fetch(req);
+  }));
+});
+self.addEventListener('push', event => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch { /* düz metin */ }
+  const title = typeof data.title === 'string' && data.title ? data.title : 'Seyit · Son teslim';
+  event.waitUntil(self.registration.showNotification(title, {
+    body: typeof data.body === 'string' ? data.body : '',
+    icon: new URL('icon-192.png', base).href,
+    tag: typeof data.tag === 'string' ? data.tag : 'seyit-deadline',
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const target = new URL('./', base).href;
+  event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    const open = list.find(c => c.url.startsWith(target));
+    return open ? open.focus() : self.clients.openWindow(target);
   }));
 });
