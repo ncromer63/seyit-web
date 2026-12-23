@@ -75,10 +75,15 @@ self.addEventListener('push', event => {
   try { data = event.data ? event.data.json() : {}; } catch { /* düz metin */ }
   const title = typeof data.title === 'string' && data.title ? data.title : 'Seyit';
   const tab = validTab(data.tab);
+  const at = Number.isFinite(data.at) ? data.at : null;
+  // Geç ulaşan bildirimde "30 dakika kaldı" gibi eskimiş metin gösterilmez.
+  const text = at !== null && Date.now() - at > 3 * 60_000 && typeof data.late === 'string' ? data.late : data.body;
   event.waitUntil(self.registration.showNotification(title, {
-    body: typeof data.body === 'string' ? data.body : '',
+    body: typeof text === 'string' ? text : '',
+    renotify: true, // aynı etiketli eski bildirimin yerine geçerken de haber verir
+    ...(at !== null ? { timestamp: at } : {}),
     icon: new URL('icon-192.png', base).href,
-    tag: typeof data.tag === 'string' ? data.tag : 'seyit-push',
+    tag: typeof data.tag === 'string' && data.tag ? data.tag : 'seyit-push',
     data: tab ? { tab } : {},
   }));
 });
