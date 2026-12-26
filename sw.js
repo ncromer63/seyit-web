@@ -1,6 +1,6 @@
 /* Build replaces the shell list and content version. Auth/API data is never cached. */
-const CACHE = 'seyit-shell-30d11d367745c1654ca982be9f72429560e9270e022ede8ea5f0951bcf5522e4';
-const SHELL = ["index.html","mobile.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/Adhan-C9iP0Iqw.js","assets/ayetler-DGIdVbxE.js","assets/defterView-V3pbAnOM.js","assets/dom-BmhjyN0n.js","assets/hadisler-DmC2pLtx.js","assets/mobile-C8npO12b.css","assets/mobile-Cuy03H-3.js","assets/preload-helper-DUTjbZNf.js","assets/web-CzPYtlDI.js"];
+const CACHE = 'seyit-shell-28697f3172b65840c5c2c55165d4582a0501ffa8f124e19dc74f37f6cc88bdea';
+const SHELL = ["index.html","mobile.html","manifest.webmanifest","icon-192.png","icon-512.png","assets/Adhan-C9iP0Iqw.js","assets/ayetler-DGIdVbxE.js","assets/defterView-V3pbAnOM.js","assets/dom-BmhjyN0n.js","assets/hadisler-DmC2pLtx.js","assets/mobile-Brn_3Z-N.css","assets/mobile-DsVEToek.js","assets/preload-helper-DUTjbZNf.js","assets/web-CzPYtlDI.js"];
 const base = new URL('./', self.location.href);
 const urls = new Set(SHELL.map(path => new URL(path, base).href));
 const VALID_TABS = new Set(['today', 'tasks', 'prayers']);
